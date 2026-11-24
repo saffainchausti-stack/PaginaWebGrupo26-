@@ -73,6 +73,11 @@ SELECT id_receta, nombre, descripcion, pasos, ingredientes, id_usuario
 FROM receta
 ORDER BY id_receta;
 
+-- name: ListRecetaWithUsuario :many
+SELECT r.id_receta, r.nombre, r.descripcion, r.pasos, r.ingredientes, r.id_usuario, u.nombre, u.apellido
+FROM receta r join usuario u USING(id_usuario)
+ORDER BY id_receta;
+
 
 -- name: CreateReceta :one
 INSERT INTO receta (nombre, descripcion, pasos, ingredientes, id_usuario)

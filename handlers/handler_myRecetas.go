@@ -13,15 +13,15 @@ import (
 	_ "github.com/jackc/pgx/v5/stdlib"
 )
 
-type RecetasHandler struct {
+type MyRecetasHandler struct {
 	queries *db.Queries
 }
 
-func NewRecetasHandler(q *db.Queries) *RecetasHandler {
-	return &RecetasHandler{queries: q}
+func NewMyRecetasHandler(q *db.Queries) *MyRecetasHandler {
+	return &MyRecetasHandler{queries: q}
 }
 
-func (h *RecetasHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+func (h *MyRecetasHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/myRecetas" && !strings.HasPrefix(r.URL.Path, "/myRecetas/") {
 		http.NotFound(w, r)
 		return
@@ -39,7 +39,7 @@ func (h *RecetasHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func (h *RecetasHandler) getRecetas(w http.ResponseWriter, r *http.Request) {
+func (h *MyRecetasHandler) getRecetas(w http.ResponseWriter, r *http.Request) {
 
 	//Lectura de cookies
 	c, errC := r.Cookie("session_token")
@@ -78,7 +78,7 @@ func (h *RecetasHandler) getRecetas(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func (h *RecetasHandler) postReceta(w http.ResponseWriter, r *http.Request) {
+func (h *MyRecetasHandler) postReceta(w http.ResponseWriter, r *http.Request) {
 	if err := r.ParseForm(); err != nil {
 		http.Error(w, "Error al procesar el formulario: "+err.Error(), http.StatusBadRequest)
 		return
@@ -143,7 +143,7 @@ func (h *RecetasHandler) postReceta(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func (h *RecetasHandler) deleteReceta(w http.ResponseWriter, r *http.Request) {
+func (h *MyRecetasHandler) deleteReceta(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.Atoi(strings.TrimPrefix(r.URL.Path, "/myRecetas/"))
 	if err != nil || id <= 0 {
 		http.Error(w, "ID inválido", http.StatusBadRequest)

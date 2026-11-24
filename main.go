@@ -45,9 +45,12 @@ func main() {
 
 	http.HandleFunc("/about", handlers.AboutHandler)
 
-	handlerRecetas := handlers.NewRecetasHandler(queries)
-	http.Handle("/myRecetas", handlerRecetas)
-	http.Handle("/myRecetas/", handlerRecetas)
+	handlerMyRecetas := handlers.NewMyRecetasHandler(queries)
+	http.Handle("/myRecetas", handlerMyRecetas)
+	http.Handle("/myRecetas/", handlerMyRecetas)
+
+	handlerAllRecetas := handlers.NewAllRecetasHandler(queries)
+	http.Handle("/allRecetas", handlerAllRecetas)
 
 	handlerLogin := handlers.NewLoginHandler(queries)
 	http.Handle("/login", handlerLogin)

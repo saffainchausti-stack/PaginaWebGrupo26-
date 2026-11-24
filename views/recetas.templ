@@ -5,7 +5,7 @@ import (
 )
 
 templ MyRecetas(recetas []db.ListRecetaByUsuarioRow) {
-	@Layout("Página de Recetas") {
+	@Layout("Mi Página de Recetas") {
 		<hgroup>
 			<h1>Página de Mis Recetas</h1>
 			<p>Gestión de recetas con Server-Side Rendering en Go y Templ</p>
@@ -13,5 +13,15 @@ templ MyRecetas(recetas []db.ListRecetaByUsuarioRow) {
 		
 		@RecetaForm()
 		@RecetaByIdUsuarioList(recetas)
+	}
+}
+
+templ AllRecetas(recetas []db.ListRecetaWithUsuarioRow) {
+	@Layout("Página de Recetas") {
+		<hgroup>
+			<h1>Página Principal de Recetas</h1>
+		</hgroup>
+		
+		@RecetasList(recetas)
 	}
 }

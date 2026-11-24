@@ -5,7 +5,7 @@ import (
 	"fmt"
 )
 
-templ RecetaList(recetas []db.ListRecetaRow) {
+templ RecetasList(recetas []db.ListRecetaWithUsuarioRow) {
 	<article>
 		<header>
 			<h2>Listado de Recetas</h2>
@@ -21,6 +21,7 @@ templ RecetaList(recetas []db.ListRecetaRow) {
 							<th scope="col">Descripción</th>
 							<th scope="col">Ingredientes</th>
 							<th scope="col">Pasos</th>
+							<th scope="col">Usuario</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -30,6 +31,7 @@ templ RecetaList(recetas []db.ListRecetaRow) {
 								<td>{ r.Descripcion }</td>
 								<td>{ r.Ingredientes }</td>
 								<td>{ r.Pasos }</td>
+								<td>{ r.Nombre_2 }</td>
 							</tr>
 						}
 					</tbody>
@@ -42,7 +44,7 @@ templ RecetaList(recetas []db.ListRecetaRow) {
 templ RecetaByIdUsuarioList(recetas []db.ListRecetaByUsuarioRow) {
 	<article id="lista_entidades">
 		<header>
-			<h2>Mi listado de Recetas</h2>
+			<h2>Mi Listado de Recetas</h2>
 		</header>
 		if len(recetas) == 0 {
 			<p><em>No tienes recetas cargadas todavía. ¡Agrega una!</em></p>

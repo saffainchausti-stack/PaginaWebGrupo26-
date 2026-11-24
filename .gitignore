@@ -9,3 +9,6 @@ bin/
 # Boceto
 boceto.png
 Backup
+# views
+views/*
+!views/*.templ
